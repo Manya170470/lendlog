@@ -27,6 +27,15 @@ test('validates input and rejects duplicate tags', async () => {
   await api().post('/api/items/bad-id/return').expect(400);
 });
 
+test('rejects asset tags containing spaces', async () => {
+  const { body } = await api()
+    .post('/api/items')
+    .send({ name: 'Laptop', tag: 'LT- 017' })
+    .expect(400);
+
+  assert.equal(body.error, 'Asset tag must not contain spaces');
+});
+
 test('checkout, return and delete workflow', async () => {
   const { body } = await api().post('/api/items').send({ name: 'Charger', tag: 'CH-1' });
   const url = `/api/items/${body._id}`;
@@ -41,4 +50,38 @@ test('checkout, return and delete workflow', async () => {
   assert.equal(returned.body.currentLoan, null);
   assert.equal(returned.body.history.length, 1);
   await api().delete(url).expect(204);
+});
+
+test('searches items by name, tag and borrower', async () => {
+  const { body: item } = await api()
+    .post('/api/items')
+    .send({ name: 'Search Camera', tag: 'SRC-1' })
+    .expect(201);
+
+  await api()
+    .post(`/api/items/${item._id}/checkout`)
+    .send({ borrower: 'Taylor Search', dueDate })
+    .expect(200);
+
+  for (const q of ['camera', 'SRC-1', 'taylor']) {
+    const { body } = await api().get('/api/items').query({ q }).expect(200);
+    assert.equal(body.some((found) => found._id === item._id), true);
+  }
+});
+
+test('filters overdue items', async () => {
+  const overdue = await Item.create({
+    name: 'Overdue item',
+    tag: 'OVER-1',
+    currentLoan: { borrower: 'Jordan', dueDate: new Date('2000-01-01') },
+  });
+  const future = await Item.create({
+    name: 'Future item',
+    tag: 'FUT-1',
+    currentLoan: { borrower: 'Morgan', dueDate: new Date(dueDate) },
+  });
+
+  const { body } = await api().get('/api/items').query({ status: 'overdue' }).expect(200);
+  assert.equal(body.some((item) => item._id === overdue.id), true);
+  assert.equal(body.some((item) => item._id === future.id), false);
 });

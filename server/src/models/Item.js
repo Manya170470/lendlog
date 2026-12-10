@@ -17,7 +17,15 @@ const loanSchema = new mongoose.Schema({
 const itemSchema = new mongoose.Schema(
   {
     name: text('Name', 80),
-    tag: { ...text('Asset tag', 20), uppercase: true, unique: true },
+    tag: {
+      ...text('Asset tag', 20),
+      uppercase: true,
+      unique: true,
+      validate: {
+        validator: (value) => !/\s/.test(value),
+        message: 'Asset tag must not contain spaces',
+      },
+    },
     currentLoan: { type: loanSchema, default: null },
     history: [loanSchema],
   },

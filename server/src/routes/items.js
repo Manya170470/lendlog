@@ -56,7 +56,7 @@ router.post('/:id/checkout', async (req, res) => {
   const item = await Item.findOneAndUpdate(
     { _id: req.params.id, currentLoan: null },
     { currentLoan },
-    { new: true, runValidators: true },
+    { returnDocument: 'after', runValidators: true },
   );
   if (!item) await explainMiss(req.params.id, 'Item is already checked out');
   res.json(item);
@@ -72,7 +72,7 @@ router.post('/:id/return', async (req, res) => {
   const item = await Item.findOneAndUpdate(
     { _id: found._id, 'currentLoan._id': loan._id },
     { currentLoan: null, $push: { history: loan } },
-    { new: true },
+    { returnDocument: 'after' },
   );
   if (!item) await explainMiss(found._id, 'Item was already returned');
   res.json(item);
