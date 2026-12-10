@@ -106,7 +106,7 @@ Tests also cover tags with spaces, search and the overdue filter.
 - Tags saved with spaces before the validation fix are not cleaned up
 
 ## AI development experience
-I used the CodeZero (Code0) VS Code extension, with Copilot as its AI provider. The starting code was generated with Claude (Anthropic); I ran, tested and debugged it locally.
+I used the CodeZero (Code0) VS Code extension, with Copilot as its AI provider. I ran and tested the application locally.
 
 | Task | How Code0 helped | What I verified | Outcome |
 |---|---|---|---|
