@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap');
+body { margin: 0; background: #edf1f3; color: #17262d; font: 16px/1.5 'IBM Plex Sans', system-ui, sans-serif; }
+main { max-width: 760px; margin: auto; padding: 24px 16px; }
+h1 { margin: 0; font-size: 2.2rem; }
+h2 { margin: 0; font-size: 1.1rem; }
+small { font-weight: 400; color: #526871; margin-left: 8px; }
+form, .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+input { flex: 1; min-width: 140px; padding: 8px; font: inherit; border: 1px solid #a9bac1; border-radius: 4px; }
+button { padding: 8px 14px; font: inherit; color: #fff; background: #11636b; border: 1px solid #11636b; border-radius: 4px; cursor: pointer; }
+button:disabled { opacity: .5; }
+.filter, .danger { background: transparent; color: #11636b; }
+.filter[aria-pressed='true'] { background: #11636b; color: #fff; }
+.danger { color: #a32a20; border-color: #a32a20; }
+ul { padding: 0; list-style: none; }
+li { background: #fff; padding: 16px; margin-bottom: 8px; border-left: 8px solid #2e8b62; }
+li.out { border-color: #c98a12; }
+li.overdue { border-color: #b3261e; }
+.error { color: #8c1d18; background: #fbe5e3; padding: 10px; }
